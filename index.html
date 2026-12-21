@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김성규 | Security Engineer</title>
+<meta name="description" content="김성규, Security Engineer. 침해사고 대응, SIEM 구축과 운영, 공격 차단 자동화 경력 11년 6개월.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>
+  // 움직임 줄이기 설정이 없으면 스크롤 연출을 켠다
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+</script>
+<style>
+:root{
+  --bg:#F4F6F9;
+  --card:#FFFFFF;
+  --ink:#121A26;
+  --muted:#5F6B7A;
+  --rule:#DCE1E8;
+  --tag:#E8ECF2;
+  --night:#0E1726;
+  --night-ink:#EAF0F8;
+  --night-muted:#8E9BB0;
+  --night-rule:rgba(255,255,255,.12);
+  --blue:#4D6BFF;
+  --blue-soft:#93A6FF;
+  --amber:#FFB23F;
+  --c0:#33435C; --c1:#566C90; --c2:#93A6FF; --c3:#4D6BFF;
+  --lab:84px;
+  --wrap:1120px;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px;line-height:1.7;word-break:keep-all;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible,.track:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:28px;padding-right:28px}
+[hidden]{display:none!important}
+
+/* 메뉴 이동은 스크롤 애니메이션 대신 잠깐 옅어졌다가 바로 넘어간다 */
+main,footer{transition:opacity .16s ease}
+body.jumping main,body.jumping footer{opacity:0}
+
+/* 상단 고정 막대 */
+.bar-top{position:fixed;inset:0 0 auto 0;z-index:10;transform:translateY(-100%);transition:transform .25s ease,background-color .25s,color .25s,border-color .25s;
+  background:rgba(244,246,249,.82);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--rule)}
+.bar-top.show{transform:none}
+.bar-top.on-night{background:rgba(14,23,38,.72);color:var(--night-ink);border-color:var(--night-rule)}
+.bar-top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:24px}
+.bar-top b{font-size:1.05rem;font-weight:700}
+.bar-top nav{display:flex;gap:4px;font-size:.9rem}
+.bar-top nav a{text-decoration:none;color:var(--muted);padding:6px 12px;border-radius:999px;transition:background-color .2s,color .2s}
+.bar-top.on-night nav a{color:var(--night-muted)}
+.bar-top nav a:hover{color:inherit}
+.bar-top nav a.on{background:var(--ink);color:var(--bg)}
+.bar-top.on-night nav a.on{background:var(--night-ink);color:var(--night)}
+.bar-top .now{display:none;font-size:.9rem;color:var(--muted)}
+.bar-top.on-night .now{color:var(--night-muted)}
+
+/* 어두운 구간: 첫 화면, 경력 요약, 개선 전후 */
+.night{background:var(--night);color:var(--night-ink)}
+
+/* 첫 화면 */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.grid-bg{position:absolute;inset:0;width:100%;height:100%;
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,.35) 40%,#000 75%);
+          mask-image:linear-gradient(90deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,.35) 40%,#000 75%)}
+.hero-inner{position:relative;z-index:1;width:100%;padding-top:96px;padding-bottom:72px}
+.contact{display:flex;gap:10px;flex-wrap:wrap;font-size:.92rem;margin-top:28px}
+.contact a{text-decoration:none;padding:7px 14px;border:1px solid var(--night-rule);border-radius:999px;background:rgba(255,255,255,.04);transition:border-color .2s,background-color .2s}
+.contact a:hover{border-color:var(--blue-soft);background:rgba(77,107,255,.12)}
+.hero h1{margin:0;font-size:clamp(4rem,13vw,10rem);line-height:.95;font-weight:800;letter-spacing:-0.045em}
+.hero .job{margin:22px 0 0;font-size:clamp(1.25rem,2.4vw,1.75rem);font-weight:600;letter-spacing:-0.01em}
+.hero .job span{color:var(--blue-soft)}
+.hero .awards{margin:8px 0 0;color:var(--night-muted);font-size:1rem}
+.about{max-width:40em;margin:36px 0 0;font-size:1.06rem;color:#C5CFDE}
+.about p{margin:0 0 .9em}
+.motion .hero-inner{transform:translateY(calc(var(--hp,0) * -80px));opacity:calc(1 - var(--hp,0) * .9)}
+
+/* 경력 요약 */
+.journey{position:relative}
+.motion .journey{height:calc(100vh + 4 * 85vh)}
+.j-stage{padding-top:72px;padding-bottom:24px}
+.motion .j-stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:72px}
+.j-stage > *,.r-stage > *{flex-shrink:0}
+.s-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.s-title{font-size:clamp(1.6rem,3vw,2.2rem);margin:0;font-weight:800;letter-spacing:-0.025em;line-height:1.25}
+.s-side{color:var(--night-muted);font-size:.95rem}
+.j-date{display:none;font-size:clamp(3.5rem,10vw,7.5rem);font-weight:800;line-height:1;letter-spacing:-0.045em;margin:14px 0 26px;
+  background:linear-gradient(180deg,#FFFFFF 30%,#93A6FF 140%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.motion .j-date{display:block}
+.track{position:relative;height:56px;background:rgba(255,255,255,.06);border-radius:10px}
+.track-clip{position:absolute;inset:0;border-radius:10px;overflow:hidden}
+.seg{position:absolute;top:0;bottom:0;border-right:2px solid var(--night);pointer-events:none}
+.seg-0{background:var(--c0)} .seg-1{background:var(--c1)} .seg-2{background:var(--c2)} .seg-3{background:var(--c3)}
+.veil{display:none;position:absolute;top:0;bottom:0;right:0;background:rgba(14,23,38,.72);pointer-events:none}
+.cursor{display:none;position:absolute;top:-12px;bottom:-12px;width:2px;background:#fff;transform:translateX(-1px);pointer-events:none;box-shadow:0 0 0 4px rgba(77,107,255,.25)}
+.motion .veil,.motion .cursor{display:block}
+.motion .track,.motion .ticks{cursor:pointer}
+.ghost{display:none;position:absolute;top:-34px;bottom:0;width:0;border-left:1px dashed rgba(255,255,255,.6);pointer-events:none}
+.ghost b{position:absolute;top:0;left:6px;font-size:.78rem;font-weight:600;white-space:nowrap;background:var(--night-ink);color:var(--night);padding:1px 7px;border-radius:999px;line-height:1.5}
+.track.hover .ghost{display:block}
+.ticks{position:relative;height:30px;margin-top:8px}
+.tick{position:absolute;top:0;transform:translateX(-50%);font-size:.8rem;color:var(--night-muted)}
+.tick.minor{display:none}
+.j-hint{display:none;margin:0;color:var(--night-muted);font-size:.85rem}
+.motion .j-hint{display:block}
+.tl-labels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.motion .tl-labels{display:none}
+.tl-label{display:flex;flex-direction:column;text-decoration:none;font-size:.9rem;line-height:1.5;padding-top:10px;border-top:1px solid var(--night-rule)}
+.tl-label .sw{width:14px;height:14px;border-radius:4px;margin-bottom:8px}
+.tl-label b{font-size:1rem}
+.tl-label span:not(.sw){color:var(--night-muted)}
+.panel{display:none;grid-template-columns:minmax(240px,1fr) 2fr;gap:40px;margin-top:22px;padding:28px;border:1px solid var(--night-rule);border-radius:var(--radius);background:rgba(255,255,255,.03)}
+.motion .panel{display:grid}
+.panel .step{display:inline-block;margin:0 0 10px;padding:2px 10px;border-radius:999px;background:rgba(77,107,255,.18);color:var(--blue-soft);font-size:.82rem;font-weight:600}
+.panel h3{font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.2;margin:0 0 10px;font-weight:800;letter-spacing:-0.025em}
+.panel .meta{margin:0;color:var(--night-muted);line-height:1.6}
+.panel .more{display:inline-block;margin-top:14px;font-size:.9rem;color:var(--blue-soft);text-underline-offset:3px}
+.panel ul{list-style:none;margin:0;padding:0}
+.panel li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--night-rule);font-size:.97rem;line-height:1.5;color:var(--night-muted);transition:color .2s}
+.panel li:last-child{border-bottom:0}
+.panel li.on{color:#fff;font-weight:600}
+.panel li span{font-size:.84rem;font-weight:400;white-space:nowrap;color:var(--night-muted)}
+.panel.swap{animation:swap .35s ease-out}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* 개선 전후 */
+.results{position:relative}
+.motion .results{height:calc(100vh + 5 * 55vh)}
+.r-stage{padding-top:96px;padding-bottom:96px}
+.motion .r-stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:72px;padding-bottom:24px}
+.lede{color:var(--night-muted);margin:8px 0 18px}
+.legend{display:flex;gap:20px;font-size:.85rem;color:var(--night-muted);margin:0 0 8px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend .lb::before{background:var(--amber)}
+.legend .la::before{background:var(--blue)}
+.metrics{list-style:none;margin:0;padding:0}
+.metric{display:grid;grid-template-columns:minmax(240px,1fr) 2fr;gap:28px;padding:15px 0;border-top:1px solid var(--night-rule)}
+.metric:last-child{border-bottom:1px solid var(--night-rule)}
+.m-label b{display:block;font-weight:600}
+.m-label span{color:var(--night-muted);font-size:.88rem}
+.m-bars{display:flex;flex-direction:column;gap:6px;justify-content:center}
+.bar{display:flex;align-items:center;gap:12px;height:18px}
+.bar i{display:block;height:100%;flex:none;border-radius:5px}
+.bar em{font-style:normal;font-size:.95rem;white-space:nowrap}
+.before i{background:linear-gradient(90deg,rgba(255,178,63,.35),rgba(255,178,63,.75));width:calc(100% - var(--lab))}
+.before em{color:var(--amber)}
+.after i{background:linear-gradient(90deg,#3A56E8,#7D93FF);max-width:calc(100% - var(--lab));box-shadow:0 0 18px rgba(77,107,255,.45)}
+.after em{font-weight:700;color:#fff}
+.motion .metric.wait .after i{opacity:.25;box-shadow:none}
+.motion .metric.wait .after em{opacity:0}
+.savings{list-style:none;margin:40px 0 0;padding:0;display:flex;gap:48px;flex-wrap:wrap}
+.savings b{display:block;font-size:2.2rem;line-height:1.2;font-weight:800;letter-spacing:-0.03em}
+.savings span{color:var(--night-muted);font-size:.95rem}
+
+/* 밝은 구간 공통 */
+section.block{padding-top:120px}
+.block > .s-title{margin-bottom:28px}
+
+/* 기술 이름 표시 */
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.78rem;line-height:1.5;padding:2px 9px;background:var(--tag);color:#3D4757;border-radius:999px;font-weight:500}
+
+/* 대표 프로젝트: 크기가 다른 상자 */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.feature{grid-column:span 3;display:flex;flex-direction:column;gap:16px;padding:30px;background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);
+  transition:border-color .2s,transform .2s,box-shadow .2s}
+.feature:hover{border-color:#B9C3D3;transform:translateY(-2px);box-shadow:0 12px 32px -18px rgba(18,26,38,.35)}
+.feature.size-l{grid-column:span 4;background:var(--night);color:var(--night-ink);border-color:var(--night)}
+.feature.size-s{grid-column:span 2}
+.f-metric{margin:0;display:flex;flex-direction:column}
+.f-metric b{font-size:clamp(2.2rem,4.2vw,3.4rem);font-weight:800;letter-spacing:-0.04em;line-height:1.05;color:var(--blue)}
+.size-l .f-metric b{background:linear-gradient(90deg,#FFFFFF,#93A6FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.f-metric span{color:var(--muted);font-size:.9rem;margin-top:4px}
+.size-l .f-metric span,.size-l .f-meta,.size-l .f-problem{color:var(--night-muted)}
+.f-body{flex:1}
+.f-meta{margin:0 0 6px;color:var(--muted);font-size:.88rem}
+.f-body h3{font-size:1.22rem;line-height:1.4;margin:0 0 10px;font-weight:700;letter-spacing:-0.01em}
+.f-problem{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+.f-problem span{display:inline-block;margin-right:8px;color:var(--ink);font-weight:600}
+.size-l .f-problem span{color:#fff}
+.f-body ul{margin:0;padding-left:1.1em;font-size:.95rem}
+.f-body li{margin:3px 0}
+.f-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.size-l .tag{background:rgba(255,255,255,.1);color:#D5DDEA}
+.f-more{font-size:.9rem;font-weight:600;color:var(--blue);text-decoration:none;white-space:nowrap}
+.f-more:hover{text-decoration:underline;text-underline-offset:3px}
+.size-l .f-more{color:var(--blue-soft)}
+
+/* 경력 상세 */
+.c-toolbar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.c-toolbar .s-title{margin-bottom:6px}
+.c-toolbar p{margin:0;color:var(--muted)}
+.toggle{font:inherit;font-size:.9rem;font-weight:600;background:var(--card);border:1px solid var(--rule);color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer}
+.toggle:hover{border-color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.chip{font:inherit;font-size:.86rem;font-weight:500;line-height:1.5;padding:5px 13px;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.f-count{min-height:1.5em;margin:0 0 16px;color:var(--muted);font-size:.9rem}
+.career{display:grid;grid-template-columns:240px 1fr;gap:40px;padding:36px 0;border-top:1px solid var(--rule);scroll-margin-top:64px}
+.c-head{position:sticky;top:80px;align-self:start}
+.c-head h3{font-size:1.45rem;line-height:1.3;margin:0 0 10px;font-weight:800;letter-spacing:-0.02em}
+.c-head p{margin:0 0 6px;color:var(--muted);font-size:.95rem;line-height:1.6}
+.c-projects{position:relative;display:flex;flex-direction:column;gap:10px}
+.c-progress{display:none;position:absolute;left:-21px;top:0;bottom:0;width:2px;border-radius:2px;background:var(--blue);transform-origin:top;transform:scaleY(var(--cp,0))}
+.motion .c-progress{display:block}
+.project{background:var(--card);border:1px solid var(--rule);border-radius:12px;transition:opacity .2s,border-color .2s}
+.project:hover,.project[open]{border-color:#B9C3D3}
+@media (hover:hover){.c-projects:hover .project:not(:hover):not([open]){opacity:.55}}
+.project summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:16px 20px;align-items:baseline}
+.project summary::-webkit-details-marker{display:none}
+.p-main{display:flex;flex-direction:column;gap:8px}
+.p-main .tags{padding-left:26px}
+.p-title{font-weight:600;font-size:1.04rem;padding-left:26px;position:relative}
+.p-title::before{content:"+";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;background:var(--tag);color:var(--muted);font-size:.85rem;line-height:18px;text-align:center;font-weight:600}
+.project[open] .p-title::before{content:"-";background:var(--blue);color:#fff}
+.p-period{color:var(--muted);font-size:.88rem;white-space:nowrap}
+.p-body{padding:0 20px 22px 46px;max-width:52em}
+.p-body .role{margin:0 0 12px;font-weight:600}
+.p-body h4{font-size:.92rem;margin:18px 0 6px;color:var(--blue);font-weight:700}
+.p-body ul{margin:0;padding-left:1.1em}
+.p-body li{margin:2px 0}
+.p-body li ul{margin:4px 0 6px;color:var(--muted)}
+.motion .project[open] .p-body{animation:open .22s ease-out}
+@keyframes open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* 학력, 수상, 기술 */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.facts > div{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:26px}
+.facts h2{font-size:1.15rem;margin:0 0 8px;font-weight:800}
+.facts ul{list-style:none;margin:0;padding:0}
+.facts li{padding:12px 0;border-bottom:1px solid var(--rule);line-height:1.55}
+.facts li:last-child{border-bottom:0}
+.facts li p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.facts .when{display:block;color:var(--muted);font-size:.85rem}
+.skills{margin:8px 0 0;line-height:1.9}
+
+footer{padding-top:96px;padding-bottom:48px;color:var(--muted);font-size:.85rem}
+
+@media (max-width:900px){
+  .bento{grid-template-columns:1fr}
+  .feature,.feature.size-l,.feature.size-s{grid-column:auto}
+}
+@media (max-width:820px){
+  :root{--lab:64px}
+  .bar-top nav{display:none}
+  .bar-top .now{display:block}
+  .grid-bg{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.12));mask-image:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.12))}
+  .tl-labels{grid-template-columns:repeat(2,1fr)}
+  .panel{grid-template-columns:1fr;gap:12px;padding:18px;margin-top:16px}
+  .panel li{font-size:.86rem;padding:4px 0}
+  .panel li span{display:none}
+  .panel .meta{font-size:.9rem}
+  .motion .j-stage{justify-content:flex-start;padding-top:72px}
+  .j-date{margin:8px 0 18px}
+  .panel h3{font-size:1.5rem}
+  .metric{grid-template-columns:1fr;gap:4px;padding:8px 0}
+  .m-label{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .m-label b{display:inline;font-size:.95rem}
+  .m-label span{font-size:.8rem}
+  .bar{height:13px;gap:8px}
+  .bar em{font-size:.85rem}
+  .lede{font-size:.88rem}
+  .savings{margin-top:18px;gap:8px 28px}
+  .savings b{font-size:1.4rem}
+  .savings span{font-size:.85rem}
+  .career{grid-template-columns:1fr;gap:16px}
+  .c-head{position:static}
+  .c-progress{display:none!important}
+  .project summary{flex-direction:column;gap:4px;padding:14px 16px}
+  .p-period{padding-left:26px}
+  .p-body{padding:0 16px 18px 20px}
+  .facts{grid-template-columns:1fr}
+  .feature{padding:22px}
+}
+@media (max-height:760px){
+  .motion .metric{padding:8px 0}
+  .motion .savings{margin-top:22px}
+  .motion .savings b{font-size:1.6rem}
+}
+@media print{
+  html.motion .journey,html.motion .results{height:auto}
+  html.motion .j-stage,html.motion .r-stage{position:static;height:auto}
+  .bar-top,.toggle,.filters,.f-count,.f-more,.panel,.veil,.cursor,.ghost,.j-hint,.j-date,.c-progress,.grid-bg{display:none!important}
+  .tl-labels{display:grid!important}
+  .savings{opacity:1!important}
+  .hero-inner{opacity:1!important;transform:none!important}
+  .motion .metric.wait .after i,.motion .metric.wait .after em{opacity:1}
+  .hero{min-height:0}
+  .c-head{position:static}
+}
+</style>
+</head>
+<body>
+<div class="bar-top" aria-hidden="true">
+  <div class="wrap">
+    <b>김성규</b>
+    <nav>
+      <a href="#journey">경력 요약</a>
+      <a href="#results">개선 전후</a>
+      <a href="#featured">대표 프로젝트</a>
+      <a href="#careers">경력 상세</a>
+      <a href="#more">학력 및 자격</a>
+    </nav>
+    <span class="now"></span>
+  </div>
+</div>
+
+<main>
+  <div class="night">
+    <header class="hero">
+      <canvas class="grid-bg" aria-hidden="true"></canvas>
+      <div class="hero-inner wrap">
+        <h1>김성규</h1>
+        <p class="job"><span>Security Engineer</span>, 경력 11년 6개월</p>
+        <p class="awards">Splunk 2023 Boss Of The SOC 우승, Splunk 2024 Boss Of The SOC 3위 입상</p>
+        <div class="about"><p>안녕하세요. Security Engineer 김성규 입니다.<br>침해사고 대응, 보안 솔루션 운영, 클라우드 보안, SIEM 구축/운영, AI 기반 보안 자동화 등 다양한 영역에서 전문성을 발휘하고 있습니다.<br>최근에는 AI Agent 기반 위협 분석/차단 자동화를 구축해 보안 알림 대응 시간을 90% 단축했습니다.</p><p>보안 엔지니어로서 통찰력을 바탕으로 뛰어난 문제 해결 능력을 가지고 있으며, 효율적이고 혁신적인 보안 전략을 구현하고자, 끊임없이 기술을 탐구하고 발전하고자 노력하고 있습니다.</p></div>
+        <div class="contact">
+          <a href="mailto:pwnbit@gmail.com">pwnbit@gmail.com</a>
+          
+        </div>
+      </div>
+    </header>
+
+    <section class="journey" id="journey" data-name="경력 요약">
+      <div class="j-stage wrap">
+        <div class="s-head"><h2 class="s-title">경력 요약</h2><span class="s-side">총 11년 6개월</span></div>
+        <p class="j-date" aria-hidden="true">2015.07</p>
+        <div class="track"><div class="track-clip"><span class="seg seg-0" title="(주)이글루코퍼레이션 2015.07 - 2019.09" style="left:0.000%;width:36.194%"></span><span class="seg seg-1" title="(주)야놀자 2019.09 - 2025.05" style="left:36.242%;width:49.904%"></span><span class="seg seg-2" title="빗썸 2025.06 - 2025.09" style="left:86.385%;width:2.205%"></span><span class="seg seg-3" title="놀유니버스 2025.09 - 재직중" style="left:88.591%;width:11.409%"></span><span class="veil"></span></div><span class="cursor"></span><span class="ghost"><b></b></span></div>
+        <div class="ticks"><span class="tick" style="left:3.955%">2016</span><span class="tick minor" style="left:12.728%"></span><span class="tick" style="left:21.477%">2018</span><span class="tick minor" style="left:30.225%"></span><span class="tick" style="left:38.974%">2020</span><span class="tick minor" style="left:47.747%"></span><span class="tick" style="left:56.496%">2022</span><span class="tick minor" style="left:65.244%"></span><span class="tick" style="left:73.993%">2024</span><span class="tick minor" style="left:82.766%"></span><span class="tick" style="left:91.515%">2026</span></div>
+        <p class="j-hint">막대나 연도를 누르면 그 시점의 경력을 볼 수 있습니다.</p>
+        <div class="tl-labels"><a class="tl-label" href="#career-3"><span class="sw seg-0"></span><b>(주)이글루코퍼레이션</b><span>2015.07 - 2019.09</span><span>4년 3개월</span></a><a class="tl-label" href="#career-2"><span class="sw seg-1"></span><b>(주)야놀자</b><span>2019.09 - 2025.05</span><span>5년 9개월</span></a><a class="tl-label" href="#career-1"><span class="sw seg-2"></span><b>빗썸</b><span>2025.06 - 2025.09</span><span>4개월</span></a><a class="tl-label" href="#career-0"><span class="sw seg-3"></span><b>놀유니버스</b><span>2025.09 - 재직중</span><span>1년 4개월</span></a></div>
+        <div class="panel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="results" id="results" data-name="개선 전후">
+      <div class="r-stage wrap">
+        <h2 class="s-title">개선 전후 비교</h2>
+        <p class="lede">업무 자동화와 구조 개선으로 줄인 처리 시간입니다. 막대 길이는 개선 전 시간을 기준으로 한 비율입니다.</p>
+        <div class="legend"><span class="lb">개선 전</span><span class="la">개선 후</span></div>
+        <ul class="metrics"><li class="metric"><div class="m-label"><b>보안 Alert 처리 시간 (중앙값)</b><span>놀유니버스</span></div><div class="m-bars"><div class="bar before"><i></i><em>186.8분</em></div><div class="bar after"><i style="width:max(3px,calc((100% - var(--lab)) * 0.09636))"></i><em>18.0분</em></div></div></li><li class="metric"><div class="m-label"><b>WAF 차단 반영 시간</b><span>놀유니버스</span></div><div class="m-bars"><div class="bar before"><i></i><em>3시간</em></div><div class="bar after"><i style="width:max(3px,calc((100% - var(--lab)) * 0.01111))"></i><em>2분</em></div></div></li><li class="metric"><div class="m-label"><b>IDC WAF 차단 요청 처리</b><span>놀유니버스</span></div><div class="m-bars"><div class="bar before"><i></i><em>6일</em></div><div class="bar after"><i style="width:max(3px,calc((100% - var(--lab)) * 0.00009))"></i><em>45초</em></div></div></li><li class="metric"><div class="m-label"><b>TI 조회 시간</b><span>놀유니버스</span></div><div class="m-bars"><div class="bar before"><i></i><em>34.3분</em></div><div class="bar after"><i style="width:max(3px,calc((100% - var(--lab)) * 0.01749))"></i><em>36초</em></div></div></li><li class="metric"><div class="m-label"><b>보안 이벤트 평균 대응 시간</b><span>이글루코퍼레이션</span></div><div class="m-bars"><div class="bar before"><i></i><em>15분</em></div><div class="bar after"><i style="width:max(3px,calc((100% - var(--lab)) * 0.20000))"></i><em>3분</em></div></div></li></ul>
+        <ul class="savings"><li><b>연 8,280만 원 절감</b><span>Route53 DNS 로그 수집 구조 변경</span></li><li><b>월 1,297만 원 절감</b><span>Cloudflare, AWS WAF 로그 수집 최적화</span></li></ul>
+      </div>
+    </section>
+  </div>
+
+  <section class="block wrap" id="featured" data-name="대표 프로젝트">
+    <h2 class="s-title">대표 프로젝트</h2>
+    <div class="bento"><article class="feature size-l"><p class="f-metric"><b>90%</b><span>Alert 처리 시간 단축</span></p><div class="f-body"><p class="f-meta">놀유니버스, 2026.04 - 2026.12</p><h3>AI 기반 보안 위협 분석 자동화(CERT AI) 개발 및 운영</h3><p class="f-problem"><span>배경</span>SIEM Alert을 담당자가 직접 분석하여 처리 지연 (처리 시간 중앙값 약 3시간)</p><ul><li>SIEM Alert 초동 분석, 보고서 작성, 담당자 전달을 수행하는 AI Agent 개발 (Claude, MCP)</li><li>역할별 Agent 11종 설계, 담당자 승인 후 실행하는 Human-in-the-loop 구조 구현</li><li>Alert 처리 시간 90% 단축 (중앙값 186.8분 &gt; 18.0분), 일일 처리량 9.4배 증가 (9.9건 &gt; 93.1건), 미처리 0%</li></ul></div><div class="f-foot"><span class="tags"><span class="tag">Claude</span><span class="tag">MCP</span><span class="tag">SIEM</span><span class="tag">Cloudflare</span><span class="tag">Recorded Future</span><span class="tag">VirusTotal</span><span class="tag">AbuseIPDB</span></span><a class="f-more" href="#proj-0-0">내용 전체 보기</a></div></article><article class="feature size-s"><p class="f-metric"><b>2분</b><span>WAF 차단 반영 시간 (기존 3시간)</span></p><div class="f-body"><p class="f-meta">놀유니버스, 2026.04 - 2026.12</p><h3>공격 차단 자동화 및 차단 정책 수립</h3><p class="f-problem"><span>배경</span>WAF 차단 요청 시 반영까지 약 3시간 소요</p><ul><li>한 번의 승인으로 3개 WAF(Cloudflare, AWS WAF, IDC WAF)에 동시 차단하고 단일 이력으로 관리하는 체계 구현</li><li>차단 반영 시간 단축 (3시간 =&gt; 2분), IDC WAF API 연동으로 차단 요청 처리 단축 (6일 =&gt; 45초)</li></ul></div><div class="f-foot"><span class="tags"><span class="tag">Cloudflare</span><span class="tag">AWS WAF</span><span class="tag">IDC WAF</span><span class="tag">JA4</span></span><a class="f-more" href="#proj-0-1">내용 전체 보기</a></div></article><article class="feature size-m"><p class="f-metric"><b>연 8,280만 원</b><span>DNS 로그 비용 절감</span></p><div class="f-body"><p class="f-meta">놀유니버스, 2025.10 - 2026.12</p><h3>Datadog SIEM 구축/운영 및 비용 최적화</h3><p class="f-problem"><span>배경</span>과다한 로그 비용으로 로그 조회 기간 축소, 일일 수집 한도 초과 시 로그 검색 불가</p><ul><li>방화벽/VPN, WAF, IPS, EDR, SWG, DLP, NAC, 클라우드(CloudTrail, Security Hub), 인증 로그 등 20여 종 보안 로그 연동 및 정규화</li><li>Route53 DNS 로그 수집 구조 변경으로 연 8,280만 원 절감 (해당 로그 비용 99% 감소)</li></ul></div><div class="f-foot"><span class="tags"><span class="tag">Datadog</span><span class="tag">SIEM</span><span class="tag">Cloudflare</span><span class="tag">AWS WAF</span><span class="tag">EDR</span><span class="tag">Security Hub</span><span class="tag">CloudTrail</span><span class="tag">Route53</span><span class="tag">Slack</span><span class="tag">SAP</span></span><a class="f-more" href="#proj-0-4">내용 전체 보기</a></div></article><article class="feature size-m"><p class="f-metric"><b>1억 7780만 건</b><span>연간 대응한 위협</span></p><div class="f-body"><p class="f-meta">(주)야놀자, 2023.06 - 2024.11</p><h3>서비스 보안 가시성 확보 및 제어 수단 구현</h3><p class="f-problem"><span>배경</span>L7 DDoS, Bot Management에 대한 가시성 확보 및 제어 수단 필요</p><ul><li>Cloudflare 서비스 도입 및 초기 구축, Host 기반 WAF에서 서비스 마이그레이션 진행</li><li>Recorded Future(TI) 연동을 통해 고위험 IP 사전 방어 체계 구현 (Cloudflare Workers+Javascript)</li><li>연간 1억 7780만 건의 위협에 대한 대응</li></ul></div><div class="f-foot"><span class="tags"><span class="tag">Splunk</span><span class="tag">Cloudflare</span><span class="tag">Akamai</span><span class="tag">Recorded Future</span><span class="tag">Grafana</span><span class="tag">GraphQL</span></span><a class="f-more" href="#proj-2-0">내용 전체 보기</a></div></article></div>
+  </section>
+
+  <section class="block wrap" id="careers" data-name="경력 상세">
+    <div class="c-toolbar">
+      <div><h2 class="s-title">경력 상세</h2><p>프로젝트 제목을 누르면 배경과 성과를 볼 수 있습니다.</p></div>
+      <button class="toggle" type="button" aria-pressed="false">모두 펼치기</button>
+    </div>
+    <div class="filters" role="group" aria-label="기술로 프로젝트 고르기"><button type="button" class="chip" data-tool="" aria-pressed="true">전체</button><button type="button" class="chip" data-tool="Cloudflare" aria-pressed="false">Cloudflare 6</button><button type="button" class="chip" data-tool="Python" aria-pressed="false">Python 5</button><button type="button" class="chip" data-tool="SIEM" aria-pressed="false">SIEM 5</button><button type="button" class="chip" data-tool="Slack" aria-pressed="false">Slack 5</button><button type="button" class="chip" data-tool="AWS WAF" aria-pressed="false">AWS WAF 4</button><button type="button" class="chip" data-tool="Splunk" aria-pressed="false">Splunk 3</button><button type="button" class="chip" data-tool="Akamai" aria-pressed="false">Akamai 3</button><button type="button" class="chip" data-tool="Recorded Future" aria-pressed="false">Recorded Future 3</button><button type="button" class="chip" data-tool="EDR" aria-pressed="false">EDR 3</button></div>
+    <p class="f-count" aria-live="polite"></p>
+    <article class="career" id="career-0"><header class="c-head"><h3>놀유니버스</h3><p>2025.09 - 재직중<br>1년 4개월</p><p>위협대응팀</p></header><div class="c-projects"><span class="c-progress" aria-hidden="true"></span><details class="project" id="proj-0-0" data-tools="Claude|MCP|SIEM|Cloudflare|Recorded Future|VirusTotal|AbuseIPDB" open><summary><span class="p-main"><span class="p-title">AI 기반 보안 위협 분석 자동화(CERT AI) 개발 및 운영</span><span class="tags"><span class="tag">Claude</span><span class="tag">MCP</span><span class="tag">SIEM</span><span class="tag">Cloudflare</span><span class="tag">Recorded Future</span><span class="tag">VirusTotal</span></span></span><span class="p-period">2026.04 - 2026.12</span></summary><div class="p-body"><p class="role">담당 역할: AI Agent 설계/개발 및 운영</p><h4>배경 및 목적</h4>
+<ul>
+<li>SIEM Alert을 담당자가 직접 분석하여 처리 지연 (처리 시간 중앙값 약 3시간)</li>
+<li>반복적인 초동 분석, 보고서 작성, 차단 요청 업무의 리소스 절감 필요</li>
+<li>보안 뉴스, 위협 정보의 수동 수집으로 최신 위협 파악 지연</li>
+</ul>
+<h4>주요 성과</h4>
+<ul>
+<li>SIEM Alert 초동 분석, 보고서 작성, 담당자 전달을 수행하는 AI Agent 개발 (Claude, MCP)</li>
+<li>역할별 Agent 11종 설계, 담당자 승인 후 실행하는 Human-in-the-loop 구조 구현</li>
+<li>10분 주기 무인 분석 운영 및 사전 합의된 공격 IP 자동 차단, 긴급 중단(Kill Switch) 기능 구현</li>
+<li>VirusTotal, AbuseIPDB 연동 MCP 서버 개발, Recorded Future 등 TI 조회 자동화</li>
+<li>Alert 처리 시간 90% 단축 (중앙값 186.8분 &gt; 18.0분), 일일 처리량 9.4배 증가 (9.9건 &gt; 93.1건), 미처리 0%</li>
+<li>오탐률 0.5%, Alert 1건당 분석 비용 $0.13</li>
+<li>단계별 처리 시간 측정을 통한 병목 개선 (TI 조회 34.3분 &gt; 36초), 차단 스크립트 자동 테스트 82개 구축</li>
+<li>보안 뉴스 수집, 번역, 요약, 위험도 분석 자동화 (수집처 6곳 =&gt; 12곳, 1일 1회 =&gt; 30분 주기)</li>
+<li>운영 웹 콘솔 개발 (탐지 규칙 현황, Cloudflare 규칙 검색, 자산 조회), 운영 지식 저장소 구축 및 팀 온보딩 문서화</li>
+<li>Cloudflare 설정 변경 이력(Audit Log) AI 분석 및 알림 도구 개발</li>
+</ul></div></details><details class="project" id="proj-0-1" data-tools="Cloudflare|AWS WAF|IDC WAF|JA4"><summary><span class="p-main"><span class="p-title">공격 차단 자동화 및 차단 정책 수립</span><span class="tags"><span class="tag">Cloudflare</span><span class="tag">AWS WAF</span><span class="tag">IDC WAF</span><span class="tag">JA4</span></span></span><span class="p-period">2026.04 - 2026.12</span></summary><div class="p-body"><p class="role">담당 역할: WAF 차단 체계 설계/운영 (Cloudflare, AWS WAF, IDC WAF)</p><h4>배경 및 목적</h4>
+<ul>
+<li>WAF 차단 요청 시 반영까지 약 3시간 소요</li>
+<li>장비별 차단 이력이 분산되어 추적 및 관리의 어려움</li>
+</ul>
+<h4>주요 성과</h4>
+<ul>
+<li>한 번의 승인으로 3개 WAF(Cloudflare, AWS WAF, IDC WAF)에 동시 차단하고 단일 이력으로 관리하는 체계 구현</li>
+<li>차단 반영 시간 단축 (3시간 =&gt; 2분), IDC WAF API 연동으로 차단 요청 처리 단축 (6일 =&gt; 45초)</li>
+<li>차단 기간 단계별 연장 정책 수립으로 반복 연장 작업 34% 감소, 만료 자동 연장/해제 구현</li>
+<li>국내 IP, 공유 IP(Proxy, VPN, CGNAT) 오차단 방지 기준 수립</li>
+<li>공식 AI 크롤러로 위장한 정보 수집 봇 제어</li>
+<li>JA4(TLS Fingerprint) 기반 스캐닝/공격 도구 차단 규칙 개발</li>
+</ul></div></details><details class="project" id="proj-0-2" data-tools="Cloudflare|AWS WAF|IDC WAF|EDR|Slack"><summary><span class="p-main"><span class="p-title">침해사고 및 보안 위협 대응</span><span class="tags"><span class="tag">Cloudflare</span><span class="tag">AWS WAF</span><span class="tag">IDC WAF</span><span class="tag">EDR</span><span class="tag">Slack</span></span></span><span class="p-period">2025.10 - 2026.12</span></summary><div class="p-body"><p class="role">담당 역할: 침해사고 분석/대응, 사내 보안 신고 대응</p><h4>배경 및 목적</h4>
+<ul>
+<li>침해사고 발생 시 침입 경로 분석 및 확산 차단 필요</li>
+<li>공격 IP를 장비마다 수작업으로 차단하여 반복 공격 대응에 한계</li>
+<li>악성 메일, 악성코드 감염, 사칭 사이트 등 사내 보안 신고의 신속한 대응 필요</li>
+</ul>
+<h4>주요 성과</h4>
+<ul>
+<li>침해사고 대응: 로그 분석을 통한 침입 경로 확인 및 확산 차단 조치</li>
+<li>분석 착수 52분 만에 공격 IP 첫 차단, 공격 IP 자동 차단 규칙 운영 (Cloudflare, AWS WAF, IDC WAF)</li>
+<li>공격 식별 23분 만에 차단 조치, 영향 범위 당일 확정</li>
+<li>후속 재공격 728건 차단, 차단 이후 공격 성공 0건</li>
+<li>대응 과정에서 확인된 탐지 공백 보완 (탐지 규칙 추가, 로그 수집 범위 확대)</li>
+<li>AI Agent를 역할별로 나눠 모니터링, 분석, 보고서 작성 병행</li>
+<li>개발, 인프라, DBA 등 유관 부서와 조치 분담</li>
+<li>악성 메일 신고 14건, 악성코드 감염 PC 3건 대응</li>
+<li>EDR 침해 의심 단말 대상 IR Script 자동 실행 Workflow 개발</li>
+<li>피싱 신고 Slack 워크플로우, 모의훈련 신고 메일 자동 응답 개발</li>
+<li>사칭 사이트 탐지 및 차단/신고, SSL-VPN 취약점 패치, 외부 기관 주관 서버 해킹 대응 훈련 수행</li>
+</ul></div></details><details class="project" id="proj-0-3" data-tools="SIEM|Recorded Future|EDR|JA4"><summary><span class="p-main"><span class="p-title">탐지 규칙 개발 및 TI 기반 위협헌팅</span><span class="tags"><span class="tag">SIEM</span><span class="tag">Recorded Future</span><span class="tag">EDR</span><span class="tag">JA4</span></span></span><span class="p-period">2025.11 - 2026.12</span></summary><div class="p-body"><p class="role">담당 역할: SIEM 탐지 규칙 개발, TI 연동 및 위협헌팅</p><h4>배경 및 목적</h4>
+<ul>
+<li>탐지 규칙이 웹 공격 중심으로 구성되어 클라우드 계정, VPN, 데이터 반출 위협 탐지 부족</li>
+<li>서비스별 로그인 로그 형식이 달라 계정 공격 통합 분석 불가</li>
+<li>상용 TI를 SIEM에서 활용하지 못해 위협 IP, 도메인, 파일 접근 자동 탐지 불가</li>
+<li>IP를 바꿔가며 시도하는 스캐닝, 계정 탈취 공격 대응 필요</li>
+</ul>
+<h4>주요 성과</h4>
+<ul>
+<li>서비스 4종 로그인 로그 통합 정규화로 계정 공격 단일 조회 분석 환경 구현</li>
+<li>클라우드 계정, SSL-VPN, 데이터 반출, SSRF 등 탐지 규칙 29개 및 상관분석 규칙 개발</li>
+<li>규칙별 목적, 변경 이력 관리 및 반복 오탐 예외 처리 체계 수립</li>
+<li>Recorded Future TI 4종 SIEM 연동, TI 탐지 규칙 3종 운영</li>
+<li>공격용 AI Agent 인프라 TI 연동 및 탐지 규칙 개발</li>
+<li>JA4(TLS Fingerprint) 기반 위협헌팅으로 스캐닝 캠페인 식별, IP 23개 추가 차단</li>
+<li>계정 탈취 시도 5건 분석/대응, 공격 도구 지문 기반 차단 규칙 설계</li>
+<li>EDR 위협 통신 차단 규칙(IOA) 12개 등록</li>
+<li>외부 기관 위협 정보(IoC) 수신 시 사내 로그 전수 조사 및 탐지 규칙 전환</li>
+</ul></div></details><details class="project" id="proj-0-4" data-tools="Datadog|SIEM|Cloudflare|AWS WAF|EDR|Security Hub|CloudTrail|Route53|Slack|SAP"><summary><span class="p-main"><span class="p-title">Datadog SIEM 구축/운영 및 비용 최적화</span><span class="tags"><span class="tag">Datadog</span><span class="tag">SIEM</span><span class="tag">Cloudflare</span><span class="tag">AWS WAF</span><span class="tag">EDR</span><span class="tag">Security Hub</span></span></span><span class="p-period">2025.10 - 2026.12</span></summary><div class="p-body"><p class="role">담당 역할: SIEM 구축/운영, 로그 연동/정규화, 비용 관리</p><h4>배경 및 목적</h4>
+<ul>
+<li>과다한 로그 비용으로 로그 조회 기간 축소, 일일 수집 한도 초과 시 로그 검색 불가</li>
+<li>보안 장비별 로그 형식이 달라 통합 분석 불가</li>
+<li>로그에 임직원, 자산 정보가 없어 분석 시마다 별도 조회 필요</li>
+</ul>
+<h4>주요 성과</h4>
+<ul>
+<li>방화벽/VPN, WAF, IPS, EDR, SWG, DLP, NAC, 클라우드(CloudTrail, Security Hub), 인증 로그 등 20여 종 보안 로그 연동 및 정규화</li>
+<li>SIEM Architecture, 로그 포맷 정의서, 필수 필드 정의 등 운영 표준 수립</li>
+<li>SIEM 운영 프로세스 10건 정의 (Alert 처리, Case 관리, 파이프라인/필드 정규화 등), Tag 기반 알림 중앙 관리 체계 구현</li>
+<li>실시간 비용 대시보드, 예산 대비 단계별 알림, 주간 비용 보고서 운영, SIEM 라이선스 구매 품의</li>
+<li>로그 수집 최적화로 월 1,297만 원 절감 (Cloudflare, AWS WAF 로그 필터링 등)</li>
+<li>Route53 DNS 로그 수집 구조 변경으로 연 8,280만 원 절감 (해당 로그 비용 99% 감소)</li>
+<li>인사 DB(SAP, Slack) 연동 커넥터 개발, AWS Account, EDR 등 참조 데이터 8종 1시간 주기 자동 갱신 (Log Enrichment)</li>
+<li>인사 DB, 자산관리, DLP, EDR 정보를 대조하는 자산 조회 도구 개발</li>
+<li>공개 DNS 점검으로 서브도메인 탈취에 악용될 수 있는 미사용 DNS 레코드 2,302건 식별, 정리 진행</li>
+<li>Datadog 2단계 인증 강제, 미사용 계정 월간 점검 자동화, 로그 미수집/유실 감지 알림 구현</li>
+</ul></div></details></div></article><article class="career" id="career-1"><header class="c-head"><h3>빗썸</h3><p>2025.06 - 2025.09<br>4개월</p><p>보안기술아키텍쳐팀 / 과장</p></header><div class="c-projects"><span class="c-progress" aria-hidden="true"></span><details class="project" id="proj-1-0" data-tools="Zscaler|Prisma Access"><summary><span class="p-main"><span class="p-title">SASE 솔루션 도입 검토 및 운영 계획 수립</span><span class="tags"><span class="tag">Zscaler</span><span class="tag">Prisma Access</span></span></span><span class="p-period">2025.07 - 2025.08</span></summary><div class="p-body"><p class="role">담당 역할: SASE 솔루션 도입/검토</p><h4>배경 및 목적</h4>
+<ul>
+<li>외부에 노출되어 있는 VPN 취약점 제거 필요</li>
+<li>경계 기반 보안에서 중앙 집중식 ZTNA 보안 체계로 전환</li>
+<li>다수의 보안 솔루션 운영으로 인한 업무 효율성 저하 개선</li>
+</ul>
+<h4>주요 성과</h4>
+<ul>
+<li>SASE 업체 선정 및 BMT 진행(PaloAlto Prisma Access, Zscaler)</li>
+<li>Zscaler PoC를 통해 테스트 환경 구축, 실 환경 테스트 및 도입 적정성 검토</li>
+<li>PoC 결과를 바탕으로 ZTNA 운영 계획 수립 (정책 마이그레이션, 일몰 가능 장비 검토, 비용 적정성 등)</li>
+</ul></div></details><details class="project" id="proj-1-1" data-tools="Python|n8n|SIEM|Cloudflare|Akamai|Slack"><summary><span class="p-main"><span class="p-title">비정상 트래픽 모니터링 및 대응</span><span class="tags"><span class="tag">Python</span><span class="tag">n8n</span><span class="tag">SIEM</span><span class="tag">Cloudflare</span><span class="tag">Akamai</span><span class="tag">Slack</span></span></span><span class="p-period">2025.06 - 2025.08</span></summary><div class="p-body"><p class="role">담당 역할: CDN(Akamai, Cloudflare) 담당</p><h4>배경 및 목적</h4>
+<ul>
+<li>최신 취약점에 대한 효과적인 제어 수단 필요</li>
+<li>관리 프로세스 부재로 인한 운영 비효율성 증가</li>
+<li>위협 대응 및 운영에 대한 업무 효율성 개선 방안 필요</li>
+</ul>
+<h4>주요 성과</h4>
+<ul>
+<li>SIEM 및 Slack 연계를 통한 DDoS, 취약점 공격, 크롤링 등 비정상 접근 시도에 대한 탐지, 제어 규칙 개발</li>
+<li>n8n, Python을 통한 모니터링, 규칙 자동화</li>
+<li>표준 운영/관리 프로세스 수립을 통해 업무 효율성 개선</li>
+<li>Managed 규칙을 통한 최신 위협 대응 방안</li>
+</ul></div></details></div></article><article class="career" id="career-2"><header class="c-head"><h3>(주)야놀자</h3><p>2019.09 - 2025.05<br>5년 9개월</p><p>위협대응팀</p></header><div class="c-projects"><span class="c-progress" aria-hidden="true"></span><details class="project" id="proj-2-0" data-tools="Splunk|Cloudflare|Akamai|Recorded Future|Grafana|GraphQL"><summary><span class="p-main"><span class="p-title">서비스 보안 가시성 확보 및 제어 수단 구현</span><span class="tags"><span class="tag">Splunk</span><span class="tag">Cloudflare</span><span class="tag">Akamai</span><span class="tag">Recorded Future</span><span class="tag">Grafana</span><span class="tag">GraphQL</span></span></span><span class="p-period">2023.06 - 2024.11</span></summary><div class="p-body"><p class="role">담당 역할: 보안 GAP 분석, 솔루션 검토/도입/운영</p><h4>배경 및 목적</h4>
+<ul>
+<li>최신 위협 및 변조된 공격에 대한 탐지/대응 방안 필요</li>
+<li>L7 DDoS, Bot Management에 대한 가시성 확보 및 제어 수단 필요</li>
+<li>API 등 코드 기반 자동화를 통한 관리/운영 리소스 절감</li>
+<li>보안 솔루션으로 인한 서비스 가용성 저하 요소 제거</li>
+<li>TI(Threat Intelligence)를 통한 실시간 위협에 대한 자동 방어 필요</li>
+</ul>
+<h4>주요 성과</h4>
+<ul>
+<li>CDN 기반 보안 서비스 검토(Cloudflare, Akamai), PoC 진행</li>
+<li>Cloudflare 서비스 도입 및 초기 구축, Host 기반 WAF에서 서비스 마이그레이션 진행</li>
+<li>공격 표면을 최소화한 인프라 구현을 통해 AWS의 Public Point 제거(Cloudflare Zero Trust Tunnel)</li>
+<li>Rate Limit 규칙 개발 및 Cloudflare Turnstile(Captcha)을 적용하여 로그인 API에 대한 Credential Stuffing 공격 방어</li>
+<li>2024.02 L7 DDoS 방어를 통해 PDP(Product Detail Page) 서비스 가용성 보호 및 대응 Rate Limit 규칙 개발</li>
+<li>PDP에 대한 봇 접근 방어 규칙 개발을 통해 상품 리스트, 가격 정보 방어</li>
+<li>Machine Learning 기반 규칙 개발을 통해 변조된 공격에 대한 방어 규칙 개발</li>
+<li>Cloudflare TI를 활용한 익명성 접근(Tor, Proxy, VPN), 악성 트래픽(Malware, C&amp;C, Botnet) 방어 규칙 개발</li>
+<li>Recorded Future(TI) 연동을 통해 고위험 IP 사전 방어 체계 구현 (Cloudflare Workers+Javascript)</li>
+<li>Grafana에서 GraphQL을 활용하여 전체 웹 트래픽, 공격, Bot 접근에 대한 실시간 대시보드 구현</li>
+<li>Splunk로 실시간 위협, 유입 트래픽 탐지 Alert 개발</li>
+<li>연간 1억 7780만 건의 위협에 대한 대응</li>
+</ul></div></details><details class="project" id="proj-2-1" data-tools="Splunk|GuardDuty|Security Hub|Slack|Jira"><summary><span class="p-main"><span class="p-title">AWS 환경 보안 개선</span><span class="tags"><span class="tag">Splunk</span><span class="tag">GuardDuty</span><span class="tag">Security Hub</span><span class="tag">Slack</span><span class="tag">Jira</span></span></span><span class="p-period">2022.02 - 2023.02</span></summary><div class="p-body"><p class="role">담당 역할: AWS 보안 서비스 검토/적용, CSPM 보안 가이드라인 제시</p><h4>배경 및 목적</h4>
+<ul>
+<li>AWS 환경의 악성 트래픽 유입 및 비정상 행위 모니터링</li>
+<li>AWS 환경의 악성코드 감염 모니터링</li>
+</ul>
+<h4>주요 성과</h4>
+<ul>
+<li>AWS 60여 개 Account에 Guardduty, Security Hub, Inspector 적용을 통해 실시간 보안 위협 탐지 및 신규 Account에 대한 자동화된 보안 환경 제공</li>
+<li>CSPM(Insight Cloud Sec)을 통해 Root Account 접근, MFA 미설정, Public Resource 생성 등 보안 가이드라인 제시</li>
+<li>비정상 행위에 대한 경보 체계 구현 (Splunk-Jira-Slack)</li>
+</ul></div></details><details class="project" id="proj-2-2" data-tools=""><summary><span class="p-main"><span class="p-title">AWS Arhitecture 보안성 검토</span></span><span class="p-period">2022.02 - 2024.04</span></summary><div class="p-body"><p class="role">담당 역할: AWS Architecture 보안성 검토</p><h4>배경 및 목적</h4>
+<ul>
+<li>서비스 구성 전 보안성 검토 절차를 통해 안전한 서비스 개발 환경 구성</li>
+<li>공격 벡터 분석을 통해 위협에 대한 사전 통제 절차 구현</li>
+</ul>
+<h4>주요 성과</h4>
+<ul>
+<li>서비스 개발 시 사전 보안성 검토 프로세스 적용</li>
+<li>서비스 구현에 사용되는 AWS 서비스 보안 체크리스트 개발</li>
+<li>64개 서비스에 대해 보안성 검토 및 개선 사항 반영</li>
+</ul></div></details><details class="project" id="proj-2-3" data-tools="CloudWatch|Firewall Manager"><summary><span class="p-main"><span class="p-title">AWS DNS Firewall 구성</span><span class="tags"><span class="tag">CloudWatch</span><span class="tag">Firewall Manager</span></span></span><span class="p-period">2021.11 - 2021.12</span></summary><div class="p-body"><p class="role">담당 역할: AWS DNS Firewall 검토 및 구성</p><h4>배경 및 목적</h4>
+<ul>
+<li>AWS Outbound 트래픽 통제 수단 부재 해소</li>
+<li>AWS 내 C&amp;C, Botnet, Malware 등 악성 도메인에 대한 통제 수단 구현</li>
+</ul>
+<h4>주요 성과</h4>
+<ul>
+<li>AWS Firewall Manager를 통해 Firewall rule 중앙 관리 구현</li>
+<li>AWS Organization에 연결된 49개 Account에 AWS Bundle ruleset(C&amp;C, Botnet, Malware) 및 Custom IoC 차단 규칙 배포</li>
+<li>AWS Cloudwatch를 통해 모니터링 대시보드 및 AWS SNS로 알림 환경 구현</li>
+<li>신규 VPC 구성 시 자동 배포 구현</li>
+</ul></div></details><details class="project" id="proj-2-4" data-tools="Python|AWS WAF|Lambda|CloudWatch|Firewall Manager"><summary><span class="p-main"><span class="p-title">AWS WAFv2 PoC 및 Architecture 검토</span><span class="tags"><span class="tag">Python</span><span class="tag">AWS WAF</span><span class="tag">Lambda</span><span class="tag">CloudWatch</span><span class="tag">Firewall Manager</span></span></span><span class="p-period">2021.04 - 2021.07</span></summary><div class="p-body"><p class="role">담당 역할: AWS WAF PoC 진행 및 운영 Architecture 검토</p><h4>배경 및 목적</h4>
+<ul>
+<li>Host 기반 WAF의 버그 및 기능 이슈로 인한 트래픽 유실 문제 해소</li>
+<li>AWS Cloudfront, API Gateway 등 Host 기반 WAF 구성이 불가능한 환경에 보안 적용</li>
+</ul>
+<h4>주요 성과</h4>
+<ul>
+<li>AWS WAF 기능 검토, 6개월 간의 실환경 운영 테스트 진행</li>
+<li>AWS Firewall Manager를 통한 AWS WAF Ruleset, IP ACL 중앙 관리 구현</li>
+<li>Cloudfront+S3로 구성된 SPA(Single Page Application)의 보호, API Gateway IP ACL 적용</li>
+<li>AWS Lambda(Python boto3)를 통해 IoC 자동 차단 및 배포 환경 구현</li>
+<li>AWS Cloudwatch를 통해 대시보드 구현 및 로그 분석 환경 구성</li>
+</ul></div></details><details class="project" id="proj-2-5" data-tools="BigQuery|Looker Studio|Slack"><summary><span class="p-main"><span class="p-title">보안 Log 수집/분석 환경 구성</span><span class="tags"><span class="tag">BigQuery</span><span class="tag">Looker Studio</span><span class="tag">Slack</span></span></span><span class="p-period">2020.03 - 2020.06</span></summary><div class="p-body"><p class="role">담당 역할: GCP 로그 수집 환경 구성, WAF 로그 연동/관리</p><h4>배경 및 목적</h4>
+<ul>
+<li>주요 보안 로그의 수집 및 가시성 확보</li>
+<li>주요 공격, 감사 로그에 대한 알림</li>
+</ul>
+<h4>주요 성과</h4>
+<ul>
+<li>AWS-GCP IPSecVPN 구성 및 Fluentbit 통해 보안 로그 내부 구간 전송 환경 구현</li>
+<li>GCP Logging, Bigquery, Looker Studio, Slack 연동 구성으로 로그 수집, 분석, 모니터링 환경 구성</li>
+<li>Looker Studio 로깅 대시보드, 일/주/월 보고서 구현</li>
+<li>임계치 기반, Log4j 등 고위험 CVE에 대한 알림 구현</li>
+<li>관리자 접근, 정책 변경 등의 감사 로그 알림 구현</li>
+</ul></div></details><details class="project" id="proj-2-6" data-tools=""><summary><span class="p-main"><span class="p-title">AWS Security Front Architecture 구현</span></span><span class="p-period">2019.10 - 2020.03</span></summary><div class="p-body"><p class="role">담당 역할: AWS 보안 Architecture 구현, WAF 구성/운영</p><h4>배경 및 목적</h4>
+<ul>
+<li>공격 표면 최소화 관점의 보안 구현: AWS 내 Public 리소스들의 Private 환경 전환</li>
+<li>보안 미적용 리소스 제거: 단일 보안 포인트를 제공하여 Inbound 트래픽에 보안 적용</li>
+</ul>
+<h4>주요 성과</h4>
+<ul>
+<li>AWS Public 리소스를 Private으로 전환하여 136개 도메인의 외부 노출 위협 제거</li>
+<li>WAF를 단일 Public Point로 제공하여 보안이 적용되지 않는 리소스 제거</li>
+<li>NLB 구성으로 고정 IP 제공 및 고가용성 구현</li>
+<li>Policy WAF 구성을 통해 WAF 클러스터링 구현</li>
+<li>Auto Scaling 구성을 통해 Host 기반 WAF의 가용성 이슈 해소</li>
+<li>Amazon Certificate Manager(ACM)으로 인증서 관리 자동화</li>
+<li>고위험군 자산 60대 선별, HIPS(Deep Security) 설치 및 운영</li>
+</ul></div></details><details class="project" id="proj-2-7" data-tools="Python|SAP"><summary><span class="p-main"><span class="p-title">전사 Endpoint 구축 및 운영</span><span class="tags"><span class="tag">Python</span><span class="tag">SAP</span></span></span><span class="p-period">2019.10 - 2019.12</span></summary><div class="p-body"><p class="role">담당 역할: Endpoint 솔루션 구축 및 운영</p><h4>배경 및 목적</h4>
+<ul>
+<li>Windows/Mac 백신, DLP를 설치하여 악성코드 감염 및 내부 정보유출 방지</li>
+</ul>
+<h4>주요 성과</h4>
+<ul>
+<li>주요 취약점, 악성코드 IoC의 Hash, Regex 패턴 Custom rule 개발</li>
+<li>Windows 300대, Mac 300대 백신 및 DLP 설치 및 운영</li>
+<li>SAP API 연동(Python)을 통한 인사정보 자동 반영 구현</li>
+</ul></div></details></div></article><article class="career" id="career-3"><header class="c-head"><h3>(주)이글루코퍼레이션</h3><p>2015.07 - 2019.09<br>4년 3개월</p><p>원격관제팀 / 주임</p></header><div class="c-projects"><span class="c-progress" aria-hidden="true"></span><details class="project" id="proj-3-0" data-tools="Python|Akamai|PHP|MySQL"><summary><span class="p-main"><span class="p-title">티켓 및 자동화 시스템 개발/운영</span><span class="tags"><span class="tag">Python</span><span class="tag">Akamai</span><span class="tag">PHP</span><span class="tag">MySQL</span></span></span><span class="p-period">2016.03 - 2019.09</span></summary><div class="p-body"><p class="role">담당 역할: Full-stack 개발 및 운영</p><h4>개발 배경</h4>
+<ul>
+<li>2~5명의 적은 리소스로 70개 업체의 100개 이상의 장비에서 발생되는 이벤트 대응 필요</li>
+<li>고객사 네트워크 장애, 대응 보고서 오발송, 이벤트 누락 등 Human Error 최소화 필요</li>
+</ul>
+<h4>핵심 기능</h4>
+<ul>
+<li>이벤트 발생 내역 파싱(Regex)을 통한 이벤트 자동 분류 체계 구현</li>
+<li>Virustotal, IPVOID, Akamai Threat Intelligence 연동을 통한 분석 정보 강화</li>
+<li>방화벽 CLI/API 연동을 통한 IP 차단</li>
+<li>고객사 맞춤형 이벤트 대응 보고서(HTML/PDF) 생성/발송 자동화</li>
+<li>문자 시스템 연동을 통한 긴급 대응 이벤트 알림 자동화</li>
+</ul>
+<h4>주요 성과</h4>
+<ul>
+<li>보안 이벤트 대응 효율 5배 향상 (평균 대응 시간 15분 &gt; 3분, 일일 대응 건수 30건 &gt; 150건)</li>
+<li>Human Error 발생 0%</li>
+</ul>
+<h4>개발 스택</h4>
+<ul>
+<li>Frontend: HTML, Javascript, jQuery, Bootstrap</li>
+<li>Backend: Python, PHP, MySQL</li>
+</ul></div></details><details class="project" id="proj-3-1" data-tools=""><summary><span class="p-main"><span class="p-title">네트워크 모니터링 시스템(NMS) 구축 및 운영</span></span><span class="p-period">2018.06 - 2019.09</span></summary><div class="p-body"><p class="role">담당 역할: 모니터링 시스템 구축 및 운영</p><h4>구축 배경</h4>
+<ul>
+<li>모니터링 시스템 노후화로 인한 최신 프로토콜의 활용 불가</li>
+<li>대규모 장비 연동에 따른 시스템 안정성 개선</li>
+</ul>
+<h4>주요 성과</h4>
+<ul>
+<li>Open Source(MRTG, Cacti) 기반 SNMP 수신 및 모니터링 대시보드/Alerting 구현</li>
+<li>70 여 개 고객사, 100대 이상의 장비 Health check 관리</li>
+</ul></div></details><details class="project" id="proj-3-2" data-tools="Python"><summary><span class="p-main"><span class="p-title">Web Health Check 시스템 개발 및 운영</span><span class="tags"><span class="tag">Python</span></span></span><span class="p-period">2017.05 - 2018.03</span></summary><div class="p-body"><p class="role">담당 역할: Health check 엔진 개발 및 운영</p><h4>주요 성과</h4>
+<ul>
+<li>Python2.7 멀티스레드 기반 Web Health check 시스템 개발</li>
+<li>웹 페이지 스크린 캡쳐 및 응답 코드/데이터 기반 Alerting 처리</li>
+<li>Alert 발생 시 이메일, 문자 발송 시스템 연동</li>
+<li>100개 이상 도메인에 대한 Health check 관리</li>
+</ul></div></details><details class="project" id="proj-3-3" data-tools="Splunk|SIEM"><summary><span class="p-main"><span class="p-title">보안 장비 운영 및 탐지 이벤트 분석/대응</span><span class="tags"><span class="tag">Splunk</span><span class="tag">SIEM</span></span></span><span class="p-period">2015.07 - 2019.09</span></summary><div class="p-body"><p class="role">담당 역할: 보안 장비 운영 및 이벤트 분석</p><h4>주요 성과</h4>
+<ul>
+<li>보안 장비 운영<ul><li>Firewall: Juniper, Checkpoint, Fortigate, 시큐아이, 안랩 등</li><li>IPS: 윈스, Trendmicro</li><li>WAF: 모니터랩, 펜타시큐리티, F5, Imperva</li><li>기타: Webshell 모니터링 시스템, NMS, SIEM(이글루, Splunk)</li></ul></li>
+<li>공격 이벤트 분석 및 침해사고 대응</li>
+<li>금융권 고객사 침해사고 대응 훈련 진행</li>
+<li>모의해킹 및 주요 취약점 점검</li>
+</ul></div></details></div></article>
+  </section>
+
+  <section class="block facts wrap" id="more" data-name="학력 및 자격">
+    <div><h2>학력</h2><ul><li><b>건국대학교 정보통신대학원</b> 정보보안학과<span class="when">2021.03 - 2023.08</span><p>공학석사 (논문: 능동적 클라우드 보안을 위한 다계층 CASB 구성방안에 관한 연구)</p></li><li><b>순천향대학교</b> 정보보호학과<span class="when">2009.03 - 2015.03</span><p>공학사 (논문: 안드로이드 어플리케이션의 요구 권한 분석)</p></li></ul></div>
+    <div><h2>수상 및 자격증</h2><ul><li><b>Splunk 2024 Boss Of The SOC 3위 입상</b><span class="when">2024.12</span><p>침해사고 분석 대회 3위 입상</p></li><li><b>AWS Security Specialty (SCS-C02)</b><span class="when">2024.09</span><p>AWS Cloud 보안 전문가 자격증 취득</p></li><li><b>Splunk 2023 Boss Of The SOC 우승</b><span class="when">2023.12</span><p>침해사고 분석 대회 우승</p></li><li><b>ISO-27001:2013</b><span class="when">2018.11</span><p>Exemplar Global</p></li><li><b>정보처리기사</b><span class="when">2015.07</span><p>한국산업인력공단</p></li></ul></div>
+    <div><h2>기술</h2><p class="skills">Python, AWS, 보안 운영, 정보 보안, Git, 네트워크 보안, Splunk, 방화벽, 보안 관리, JIRA, Confluence, Slack, Grafana, 클라우드 보안, 보안, 위협 분석, 사고 대응, 사고 조사, Claude, LLM 기반 업무 자동화 설계</p></div>
+  </section>
+</main>
+
+<footer class="wrap">2026.12 기준</footer>
+
+<script type="application/json" id="data">{"start": "2015-07-20", "today": "2026-12-21", "careers": [{"anchor": "career-3", "name": "(주)이글루코퍼레이션", "start": "2015-07-20", "end": "2019-09-07", "period": "2015.07 - 2019.09", "months": "4년 3개월", "meta": "원격관제팀 / 주임", "projects": [{"title": "네트워크 모니터링 시스템(NMS) 구축 및 운영", "s": "2018-06", "e": "2019-09", "period": "2018.06 - 2019.09"}, {"title": "Web Health Check 시스템 개발 및 운영", "s": "2017-05", "e": "2018-03", "period": "2017.05 - 2018.03"}, {"title": "티켓 및 자동화 시스템 개발/운영", "s": "2016-03", "e": "2019-09", "period": "2016.03 - 2019.09"}, {"title": "보안 장비 운영 및 탐지 이벤트 분석/대응", "s": "2015-07", "e": "2019-09", "period": "2015.07 - 2019.09"}]}, {"anchor": "career-2", "name": "(주)야놀자", "start": "2019-09-09", "end": "2025-05-22", "period": "2019.09 - 2025.05", "months": "5년 9개월", "meta": "위협대응팀", "projects": [{"title": "서비스 보안 가시성 확보 및 제어 수단 구현", "s": "2023-06", "e": "2024-11", "period": "2023.06 - 2024.11"}, {"title": "AWS 환경 보안 개선", "s": "2022-02", "e": "2023-02", "period": "2022.02 - 2023.02"}, {"title": "AWS Arhitecture 보안성 검토", "s": "2022-02", "e": "2024-04", "period": "2022.02 - 2024.04"}, {"title": "AWS DNS Firewall 구성", "s": "2021-11", "e": "2021-12", "period": "2021.11 - 2021.12"}, {"title": "AWS WAFv2 PoC 및 Architecture 검토", "s": "2021-04", "e": "2021-07", "period": "2021.04 - 2021.07"}, {"title": "보안 Log 수집/분석 환경 구성", "s": "2020-03", "e": "2020-06", "period": "2020.03 - 2020.06"}, {"title": "AWS Security Front Architecture 구현", "s": "2019-10", "e": "2020-03", "period": "2019.10 - 2020.03"}, {"title": "전사 Endpoint 구축 및 운영", "s": "2019-10", "e": "2019-12", "period": "2019.10 - 2019.12"}]}, {"anchor": "career-1", "name": "빗썸", "start": "2025-06-01", "end": "2025-09-01", "period": "2025.06 - 2025.09", "months": "4개월", "meta": "보안기술아키텍쳐팀 / 과장", "projects": [{"title": "SASE 솔루션 도입 검토 및 운영 계획 수립", "s": "2025-07", "e": "2025-08", "period": "2025.07 - 2025.08"}, {"title": "비정상 트래픽 모니터링 및 대응", "s": "2025-06", "e": "2025-08", "period": "2025.06 - 2025.08"}]}, {"anchor": "career-0", "name": "놀유니버스", "start": "2025-09-01", "end": null, "period": "2025.09 - 재직중", "months": "1년 4개월", "meta": "위협대응팀", "projects": [{"title": "AI 기반 보안 위협 분석 자동화(CERT AI) 개발 및 운영", "s": "2026-04", "e": "2026-12", "period": "2026.04 - 2026.12"}, {"title": "공격 차단 자동화 및 차단 정책 수립", "s": "2026-04", "e": "2026-12", "period": "2026.04 - 2026.12"}, {"title": "탐지 규칙 개발 및 TI 기반 위협헌팅", "s": "2025-11", "e": "2026-12", "period": "2025.11 - 2026.12"}, {"title": "침해사고 및 보안 위협 대응", "s": "2025-10", "e": "2026-12", "period": "2025.10 - 2026.12"}, {"title": "Datadog SIEM 구축/운영 및 비용 최적화", "s": "2025-10", "e": "2026-12", "period": "2025.10 - 2026.12"}]}], "metrics": [{"before": 11208.0, "after": 1080.0, "beforeText": "186.8분", "afterText": "18.0분"}, {"before": 10800, "after": 120, "beforeText": "3시간", "afterText": "2분"}, {"before": 518400, "after": 45, "beforeText": "6일", "afterText": "45초"}, {"before": 2058.0, "after": 36, "beforeText": "34.3분", "afterText": "36초"}, {"before": 900, "after": 180, "beforeText": "15분", "afterText": "3분"}]}</script>
+<script>
+(function(){
+  /* 프로젝트 모두 펼치기 */
+  var btn=document.querySelector('.toggle');
+  var projects=document.querySelectorAll('.project');
+  function visible(){return [].filter.call(projects,function(d){return !d.hidden})}
+  function sync(){
+    var all=visible().every(function(d){return d.open});
+    btn.textContent=all?'모두 접기':'모두 펼치기';
+    btn.setAttribute('aria-pressed',all?'true':'false');
+  }
+  btn.addEventListener('click',function(){
+    var open=btn.getAttribute('aria-pressed')!=='true';
+    visible().forEach(function(d){d.open=open});
+    sync();
+  });
+
+  /* 기술로 프로젝트 고르기 */
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var countEl=document.querySelector('.f-count');
+  function applyFilter(tool){
+    var n=0;
+    chips.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.tool===tool?'true':'false')});
+    document.querySelectorAll('.career').forEach(function(car){
+      var any=false;
+      car.querySelectorAll('.project').forEach(function(d){
+        var ok=!tool||d.dataset.tools.split('|').indexOf(tool)>=0;
+        d.hidden=!ok;
+        if(ok){any=true;n++}
+      });
+      car.hidden=!any;
+    });
+    countEl.textContent=tool?tool+' 관련 프로젝트 '+n+'개':'';
+    sync();
+    onScroll();
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){applyFilter(c.dataset.tool)})});
+  projects.forEach(function(d){d.addEventListener('toggle',sync)});
+  window.addEventListener('beforeprint',function(){projects.forEach(function(d){d.open=true})});
+
+  /* 상단 막대와 현재 섹션 표시 */
+  var top=document.querySelector('.bar-top');
+  var hero=document.querySelector('.hero');
+  var night=document.querySelector('.night');
+  var sections=[].slice.call(document.querySelectorAll('section[data-name]'));
+  var navLinks=[].slice.call(top.querySelectorAll('nav a'));
+  var nowLabel=top.querySelector('.now');
+  function updateNav(){
+    var past=hero.getBoundingClientRect().bottom<60;
+    top.classList.toggle('show',past);
+    top.setAttribute('aria-hidden',past?'false':'true');
+    top.classList.toggle('on-night',night.getBoundingClientRect().bottom>56);
+    var cur=null;
+    sections.forEach(function(s){if(s.getBoundingClientRect().top<innerHeight*0.4)cur=s});
+    navLinks.forEach(function(a){a.classList.toggle('on',!!cur&&a.getAttribute('href')==='#'+cur.id)});
+    nowLabel.textContent=cur?cur.dataset.name:'';
+  }
+
+  var motion=document.documentElement.classList.contains('motion');
+  var data=JSON.parse(document.getElementById('data').textContent);
+
+  function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+  // 고정된 구간 안에서 얼마나 스크롤했는지 0~1
+  function progress(el){
+    var r=el.getBoundingClientRect();
+    var room=r.height-innerHeight;
+    return room>0?clamp(-r.top/room,0,1):(r.top<0?1:0);
+  }
+
+  /* 첫 화면 배경: 보안 알림 칸이 주황으로 켜졌다가 파랑(처리 완료)으로 바뀐다. 마우스 주변 칸은 바로 처리된다 */
+  var cv=hero.querySelector('.grid-bg'), cx=cv.getContext('2d');
+  var CELL=12, STEP=19, gCols=0, gRows=0, dpr=1, base=null, cells=[], running=false, last=0;
+  var mouse={x:-999,y:-999};
+  function resizeGrid(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    var w=cv.clientWidth, h=cv.clientHeight;
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    gCols=Math.ceil(w/STEP); gRows=Math.ceil(h/STEP);
+    base=document.createElement('canvas'); base.width=cv.width; base.height=cv.height;
+    var b=base.getContext('2d'); b.scale(dpr,dpr); b.fillStyle='rgba(255,255,255,0.05)';
+    for(var y=0;y<gRows;y++)for(var x=0;x<gCols;x++)b.fillRect(x*STEP,y*STEP,CELL,CELL);
+  }
+  function spawn(){cells.push({x:Math.floor(Math.random()*gCols),y:Math.floor(Math.random()*gRows),t:0,life:2600+Math.random()*2200,done:false})}
+  function drawGrid(dt){
+    cx.setTransform(1,0,0,1,0,0);
+    cx.clearRect(0,0,cv.width,cv.height);
+    if(base)cx.drawImage(base,0,0);
+    cx.setTransform(dpr,0,0,dpr,0,0);
+    cells=cells.filter(function(c){c.t+=dt;return c.t<c.life});
+    cells.forEach(function(c){
+      var k=c.t/c.life;
+      var px=c.x*STEP, py=c.y*STEP;
+      if(!c.done&&(k>0.5||Math.hypot(px-mouse.x,py-mouse.y)<110))c.done=true;
+      var a=k<0.08?k/0.08:(k>0.75?(1-k)/0.25:1);
+      cx.fillStyle=c.done?'rgba(110,138,255,'+(a*0.95).toFixed(3)+')':'rgba(255,178,63,'+(a*0.95).toFixed(3)+')';
+      cx.fillRect(px,py,CELL,CELL);
+    });
+  }
+  function loop(now){
+    if(!running)return;
+    var dt=last?Math.min(now-last,64):16; last=now;
+    if(Math.random()<dt/28)spawn();
+    drawGrid(dt);
+    requestAnimationFrame(loop);
+  }
+  resizeGrid();
+  if(motion){
+    new IntersectionObserver(function(es){
+      var vis=es[0].isIntersecting;
+      if(vis&&!running){running=true;last=0;requestAnimationFrame(loop)}
+      if(!vis)running=false;
+    }).observe(hero);
+    hero.addEventListener('mousemove',function(ev){
+      var r=cv.getBoundingClientRect();mouse.x=ev.clientX-r.left;mouse.y=ev.clientY-r.top;
+    });
+    hero.addEventListener('mouseleave',function(){mouse.x=mouse.y=-999});
+  }else{
+    // 움직임 없이 한 장면만 그린다
+    for(var i=0;i<140;i++){spawn();cells[i].t=Math.random()*cells[i].life*0.7}
+    drawGrid(0);
+  }
+  addEventListener('resize',function(){resizeGrid();if(!motion)drawGrid(0)});
+
+  /* 경력 요약 */
+  var journey=document.getElementById('journey');
+  var dateEl=journey.querySelector('.j-date');
+  var veil=journey.querySelector('.veil');
+  var cursor=journey.querySelector('.cursor');
+  var panel=journey.querySelector('.panel');
+  var t0=Date.parse(data.start), tNow=Date.parse(data.today);
+  var careers=data.careers, shown=-1;
+  function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+  function fmtDate(ms){var d=new Date(ms);return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')}
+  function renderPanel(i){
+    var c=careers[i];
+    var items=c.projects.map(function(p){return '<li data-s="'+p.s+'" data-e="'+p.e+'">'+esc(p.title)+'<span>'+esc(p.period)+'</span></li>'}).join('');
+    panel.innerHTML='<div><p class="step">'+(i+1)+' / '+careers.length+'</p>'+
+      '<h3>'+esc(c.name)+'</h3>'+
+      '<p class="meta">'+esc(c.period)+', '+esc(c.months)+'<br>'+esc(c.meta)+'</p>'+
+      '<a class="more" href="#'+c.anchor+'">프로젝트 내용 보기</a></div>'+
+      '<ul>'+items+'</ul>';
+    panel.classList.remove('swap');void panel.offsetWidth;panel.classList.add('swap');
+  }
+  var track=journey.querySelector('.track'), ticksEl=journey.querySelector('.ticks');
+  var ghost=track.querySelector('.ghost'), ghostLabel=ghost.querySelector('b');
+  var curT=t0;
+  function updateJourney(){
+    var p=progress(journey), n=careers.length;
+    // 회사마다 같은 스크롤 길이를 주고, 그 안에서는 재직 기간을 따라 커서가 움직인다
+    var f=p*n, i=Math.min(n-1,Math.floor(f)), local=clamp(f-i,0,1);
+    var c=careers[i];
+    var s=Date.parse(c.start), e=c.end?Date.parse(c.end):tNow;
+    var t=s+(e-s)*local;
+    var x=(t-t0)/(tNow-t0)*100;
+    cursor.style.left=x+'%';
+    veil.style.left=x+'%';
+    curT=t;
+    dateEl.textContent=(p>=0.999&&!c.end)?'현재':fmtDate(t);
+    track.setAttribute('aria-valuetext',c.name+', '+fmtDate(t));
+    if(i!==shown){shown=i;renderPanel(i)}
+    // 커서 시점에 진행 중이던 프로젝트를 진하게 표시한다
+    var ym=fmtDate(t).replace('.','-');
+    panel.querySelectorAll('li').forEach(function(li){
+      var s=li.dataset.s, e=li.dataset.e||s;
+      li.classList.toggle('on',!!s&&ym>=s&&ym<=e);
+    });
+  }
+
+  /* 막대나 연도를 누르면 경력 요약 안에서 그 시점으로 이동한다 */
+  // 날짜를 경력 요약 구간 안의 위치(0~1)로 바꾼다. 회사 사이 공백은 다음 회사 시작으로 본다
+  function dateToP(t){
+    var n=careers.length;
+    for(var i=0;i<n;i++){
+      var c=careers[i], s=Date.parse(c.start), e=c.end?Date.parse(c.end):tNow;
+      if(t<s)return i/n;
+      if(t<=e)return (i+clamp((t-s)/(e-s),0,0.9995))/n;
+    }
+    return 1;
+  }
+  function glide(to,ms){
+    var from=scrollY, d=to-from, start=performance.now();
+    if(Math.abs(d)<2)return;
+    (function step(now){
+      var k=clamp((now-start)/ms,0,1), e=1-Math.pow(1-k,3);
+      scrollTo(0,from+d*e);
+      if(k<1)requestAnimationFrame(step);
+    })(start);
+  }
+  function seek(t){
+    t=clamp(t,t0,tNow);
+    var room=journey.offsetHeight-innerHeight;
+    var topY=journey.getBoundingClientRect().top+scrollY;
+    glide(topY+dateToP(t)*room,450);
+  }
+  function dateAt(clientX){
+    var r=track.getBoundingClientRect();
+    return t0+clamp((clientX-r.left)/r.width,0,1)*(tNow-t0);
+  }
+  if(motion){
+    track.setAttribute('tabindex','0');
+    track.setAttribute('role','slider');
+    track.setAttribute('aria-label','경력 시점 선택');
+    [track,ticksEl].forEach(function(el){
+      el.addEventListener('click',function(ev){seek(dateAt(ev.clientX))});
+      el.addEventListener('mousemove',function(ev){
+        var t=dateAt(ev.clientX);
+        ghost.style.left=((t-t0)/(tNow-t0)*100)+'%';
+        ghostLabel.textContent=fmtDate(t);
+        track.classList.add('hover');
+      });
+      el.addEventListener('mouseleave',function(){track.classList.remove('hover')});
+    });
+    track.addEventListener('keydown',function(ev){
+      var year=365.25*864e5, t=null;
+      if(ev.key==='ArrowRight'||ev.key==='ArrowUp')t=curT+year;
+      else if(ev.key==='ArrowLeft'||ev.key==='ArrowDown')t=curT-year;
+      else if(ev.key==='Home')t=t0;
+      else if(ev.key==='End')t=tNow;
+      if(t!==null){ev.preventDefault();seek(t)}
+    });
+  }
+
+  /* 페이지 안 링크: 스크롤 애니메이션 없이 잠깐 옅어졌다가 바로 이동한다 */
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest('a[href^="#"]');
+    if(!a)return;
+    var id=a.getAttribute('href').slice(1), el=document.getElementById(id);
+    if(!el)return;
+    ev.preventDefault();
+    history.replaceState(null,'','#'+id);
+    if(el.tagName==='DETAILS'){
+      if(el.hidden)applyFilter('');
+      el.open=true;
+    }
+    var pinned=(id==='journey'||id==='results');
+    function go(){scrollTo(0,el.getBoundingClientRect().top+scrollY-(pinned?0:72))}
+    if(!motion){go();return}
+    document.body.classList.add('jumping');
+    setTimeout(function(){
+      go();frame();
+      requestAnimationFrame(function(){document.body.classList.remove('jumping')});
+    },170);
+  });
+
+  /* 개선 전후 */
+  var results=document.getElementById('results');
+  var rows=[].slice.call(results.querySelectorAll('.metric'));
+  var savingsEl=results.querySelector('.savings');
+  function fmtTime(sec){
+    function f(v,u){var s=v.toFixed(1);if(s.slice(-2)==='.0')s=s.slice(0,-2);return s+u}
+    if(sec>=86400)return f(sec/86400,'일');
+    if(sec>=3600)return f(sec/3600,'시간');
+    if(sec>=60)return f(sec/60,'분');
+    return Math.round(sec)+'초';
+  }
+  function updateResults(){
+    var p=progress(results), n=rows.length;
+    // 마지막 구간은 결과를 보여 주는 여유로 남긴다
+    var f=p*(n+0.6);
+    rows.forEach(function(row,i){
+      var m=data.metrics[i], q=clamp(f-i,0,1);
+      var t=m.before*Math.pow(m.after/m.before,q);
+      var bar=row.querySelector('.after i'), label=row.querySelector('.after em');
+      bar.style.width='calc((100% - var(--lab)) * '+(t/m.before).toFixed(5)+')';
+      bar.style.minWidth='4px';
+      label.textContent=q>=1?m.afterText:(q<=0?m.beforeText:fmtTime(t));
+      row.classList.toggle('wait',q<=0);
+    });
+    savingsEl.style.opacity=clamp((f-n)/0.4,0,1).toFixed(3);
+  }
+
+  /* 경력 상세: 회사별로 읽은 만큼 왼쪽 선이 찬다 */
+  var lines=[].slice.call(document.querySelectorAll('.c-projects'));
+  function updateLines(){
+    lines.forEach(function(el){
+      var r=el.getBoundingClientRect();
+      var v=clamp((innerHeight*0.6-r.top)/r.height,0,1);
+      el.style.setProperty('--cp',v.toFixed(4));
+    });
+  }
+
+  /* 첫 화면은 스크롤하면 조금 올라가며 옅어진다 */
+  var heroInner=hero.querySelector('.hero-inner');
+  function updateHero(){
+    var r=hero.getBoundingClientRect();
+    heroInner.style.setProperty('--hp',clamp(-r.top/r.height,0,1).toFixed(4));
+  }
+
+  var ticking=false;
+  function frame(){
+    ticking=false;
+    updateNav();
+    if(motion){updateHero();updateJourney();updateResults();updateLines()}
+  }
+  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  frame();
+})();
+</script>
+</body>
+</html>
